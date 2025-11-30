@@ -7,6 +7,7 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import Admin from './pages/Admin';
 import Login from './components/Login';
+import WhatsAppFloat from './components/WhatsAppFloat';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -66,6 +67,8 @@ function App() {
       <div id="contact">
         <Contact />
       </div>
+      
+      <WhatsAppFloat />
     </div>
   );
 }

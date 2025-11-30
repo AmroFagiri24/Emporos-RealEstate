@@ -5,6 +5,7 @@ const Header = ({ currentPage, setCurrentPage }) => {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [hoveredItem, setHoveredItem] = useState(null);
+  const [logoClickCount, setLogoClickCount] = useState(0);
 
   const mainNavItems = [
     { id: 'home', label: 'Home' },
@@ -43,6 +44,20 @@ const Header = ({ currentPage, setCurrentPage }) => {
     return activeSection === id;
   };
 
+  const handleLogoClick = () => {
+    const newCount = logoClickCount + 1;
+    setLogoClickCount(newCount);
+    
+    if (newCount === 3) {
+      setCurrentPage('admin');
+      setLogoClickCount(0);
+    } else {
+      setCurrentPage('home');
+      // Reset counter after 2 seconds if not completed
+      setTimeout(() => setLogoClickCount(0), 2000);
+    }
+  };
+
   return (
     <header style={{ 
       position: 'fixed', 
@@ -71,9 +86,9 @@ const Header = ({ currentPage, setCurrentPage }) => {
             src="https://emporos-cr.vercel.app/logo.png" 
             alt="Logo" 
             style={{ height: '48px', width: '48px', objectFit: 'contain', cursor: 'pointer' }}
-            onClick={() => setCurrentPage('home')}
+            onClick={handleLogoClick}
           />
-          <div style={{ cursor: 'pointer' }} onClick={() => setCurrentPage('home')}>
+          <div style={{ cursor: 'pointer' }} onClick={handleLogoClick}>
             <h1 
               style={{ 
                 fontSize: '24px', 
@@ -133,33 +148,7 @@ const Header = ({ currentPage, setCurrentPage }) => {
           ))}
         </nav>
 
-        {/* Admin - Right */}
-        <div style={{ display: 'none', gap: '8px', alignItems: 'center' }} className="md-nav">
-          <button
-            onClick={() => setCurrentPage('admin')}
-            onMouseEnter={() => setHoveredItem('admin')}
-            onMouseLeave={() => setHoveredItem(null)}
-            style={{
-              padding: '10px 20px',
-              fontSize: '14px',
-              fontWeight: 500,
-              color: currentPage === 'admin' ? '#fff' : '#3b82f6',
-              background: currentPage === 'admin' 
-                ? 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' 
-                : hoveredItem === 'admin' 
-                  ? '#eff6ff' 
-                  : 'transparent',
-              border: currentPage === 'admin' ? 'none' : '1px solid #3b82f6',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-              transform: hoveredItem === 'admin' ? 'translateY(-2px)' : 'translateY(0)',
-              boxShadow: hoveredItem === 'admin' ? '0 4px 12px rgba(59, 130, 246, 0.2)' : 'none'
-            }}
-          >
-            Admin
-          </button>
-        </div>
+
 
         {/* Mobile Menu Button */}
         <button
@@ -187,7 +176,7 @@ const Header = ({ currentPage, setCurrentPage }) => {
           background: '#fafafa',
           animation: 'slideDown 0.3s ease-out'
         }} className="mobile-menu">
-          {[...mainNavItems, { id: 'admin', label: 'Admin' }].map(({ id, label }) => (
+          {mainNavItems.map(({ id, label }) => (
             <button
               key={id}
               onClick={() => { setCurrentPage(id); setMobileMenu(false); }}

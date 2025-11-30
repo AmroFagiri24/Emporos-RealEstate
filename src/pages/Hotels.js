@@ -199,11 +199,10 @@ const Hotels = () => {
                 />
                 <input
                   type="email"
-                  placeholder="Your Email"
+                  placeholder="Your Email (optional)"
                   value={bookingData.email}
                   onChange={(e) => setBookingData(prev => ({ ...prev, email: e.target.value }))}
                   className="input"
-                  required
                 />
                 <input
                   type="tel"
